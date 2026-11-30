@@ -84,13 +84,13 @@ const batchHandler = createToolHandler({
 export default defineToolSet({
   manifest: {
     pluginId: 'acedataVeo',
-    version: '0.2.2',
+    version: '0.2.3',
     name: { en: 'Ace Data Cloud Veo', 'zh-CN': 'Ace Data Cloud Veo 视频' },
     description: {
       en: 'Generate video with Veo through Ace Data Cloud and retrieve the same task.',
       'zh-CN': '通过 Ace Data Cloud Veo 视频生成并查询同一任务。'
     },
-    versionDescription: { en: 'Support reference models and publish the current model catalog', 'zh-CN': '补齐参考模型输入并展示当前模型目录' },
+    versionDescription: { en: 'Use product artwork for the plugin icon', 'zh-CN': '使用产品专属图标' },
     author: 'Ace Data Cloud',
     repoUrl: 'https://github.com/AceDataCloud/VeoFastGPT',
     tutorialUrl: 'https://github.com/AceDataCloud/VeoFastGPT#quick-start',
