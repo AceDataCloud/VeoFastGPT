@@ -1,5 +1,5 @@
 import z from 'zod';
-const httpsUrl = z.string().url().startsWith('https://');
+const httpsUrl = z.string().url().startsWith('https://').meta({ format: 'uri' });
 import { ACTIONS } from './model-catalog.ts';
 export const referenceInputs = {
   action: z.enum(ACTIONS).default('text2video').meta({ title: 'Mode', description: 'Use image or ingredient mode when supplying reference images.' }),
