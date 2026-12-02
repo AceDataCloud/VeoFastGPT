@@ -6,14 +6,14 @@
 
 ## 模型与参考输入
 
-提供参考图时请选择 image2video 或 ingredients2video。veo31-fast-ingredients 必须提供图片，最多 3 张；其他模型最多 2 张首尾帧图。默认 text2video 行为保持不变。本生成工具不包含已有任务升分辨率操作。
+提供参考图时请选择 image2video 或 ingredients2video。API 对 ingredients2video 固定使用 veo31-fast-ingredients，忽略模型字段，接受 1–3 张图片；image2video 使用该模型时最多 3 张，其他模型最多 2 张首尾帧图。运行前请核对实际使用模型的当期价格。默认 text2video 行为保持不变。本生成工具不包含已有任务升分辨率操作。
 
 模型字段的说明列出当前公开模型，同时保留精确模型 ID 自由输入。目录由公开 API 合同生成，每日任务仅提出源码草稿更新，不自动发布包或运行生成；审核与发布单独进行。已有工具 ID、文生默认值和任务查询行为保持兼容。本次更新没有执行付费模型调用。
 
 
 ## 从零开始
 
-1. 使用 FastGPT 4.15 或更新版本。上架后在插件市场搜索 **Ace Data Cloud Veo**，核对作者是 **Ace Data Cloud**。上架前，企业版或自部署管理员可构建并上传本仓库的 .pkg；FastGPT 云服务目前不支持用户直接上传自定义插件。
+1. 使用 FastGPT 4.15 或更新版本，在插件市场搜索 **Ace Data Cloud Veo**，核对作者是 **Ace Data Cloud**。请使用 0.2.5 或更新版本，以确保文档中的默认值生效。如果市场仍提供旧版，企业版或自部署管理员可构建并上传本仓库的 .pkg；FastGPT 云服务目前不支持用户直接上传自定义插件。
 2. 登录 [Ace Data Cloud 应用管理](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen&utm_content=veofastgpt_readme_api_key)，打开 **General Application**，确认 Veo 权限、余额和当期价格。点击下图 **1** 复制密钥，或选择 **2 Manage Keys → Create** 新建 FastGPT 专用密钥。若开启 Allowed APIs，同时允许 /veo/videos and /veo/tasks。在 FastGPT 插件配置的 **Ace Data Cloud API key** 只填令牌本身，不加 Bearer 或引号。
 
 ![Ace Data Cloud 的真实应用密钥界面，密钥已遮挡](assets/get-api-key-en.png)

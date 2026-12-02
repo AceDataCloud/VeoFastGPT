@@ -4,7 +4,7 @@ Generate video and retrieve the result in a FastGPT workflow. [简体中文](REA
 
 ## Model and reference inputs
 
-Choose image2video or ingredients2video when supplying reference images. The veo31-fast-ingredients model requires images and supports up to three; the other models support up to two frame images. The existing text2video default is unchanged. Upscaling an existing task is outside this generation tool.
+Choose image2video or ingredients2video when supplying reference images. The API uses veo31-fast-ingredients for ingredients2video regardless of the Model field and accepts 1–3 images. For image2video, veo31-fast-ingredients accepts up to three images; other models accept up to two frame images. Check the effective model's current price before running. The existing text2video default is unchanged. Upscaling an existing task is outside this generation tool.
 
 The Model field lists the current published models in its help text and still accepts exact model IDs as free text. Its catalog is generated from the public API contract. A daily workflow proposes a draft source update; it never publishes a package or runs generation. Review and release are separate. Existing tool IDs, text-generation defaults and task lookup behavior are preserved. No paid model execution was performed for this update.
 
@@ -13,7 +13,7 @@ The Model field lists the current published models in its help text and still ac
 
 ### 1. Install
 
-Use FastGPT 4.15 or later. Once published, search FastGPT Marketplace for **Ace Data Cloud Veo** and verify the author is **Ace Data Cloud**. Before listing, a business or self-hosted administrator can build and upload this repository's .pkg. FastGPT Cloud does not currently allow direct custom plugin uploads.
+Use FastGPT 4.15 or later. Search FastGPT Marketplace for **Ace Data Cloud Veo** and verify the author is **Ace Data Cloud**. Use version 0.2.5 or later so the documented defaults are applied. If the Marketplace still supplies an older version, a business or self-hosted administrator can build and upload this repository's .pkg. FastGPT Cloud does not currently allow direct custom plugin uploads.
 
 ### 2. Get an API key
 
