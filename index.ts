@@ -29,29 +29,34 @@ const outputSchema = z.object({
   costCredits: z.number().nullable().meta({ title: 'Reported Credits' } satisfies OutputSchemaMetaType)
 });
 
+const generateInput = z.object({
+  ...referenceInputs,
+  prompt: z.string().trim().min(1).max(10000).meta({ title: 'Prompt', isToolParam: true } satisfies InputSchemaMetaType),
+  model: z.string().trim().min(1).max(256).default('veo31-fast').meta({ title: 'Model', description: MODEL_HELP + ' The ingredients2video action uses veo31-fast-ingredients regardless of this field.' } satisfies InputSchemaMetaType),
+  aspect_ratio: z.string().trim().min(1).max(256).default('16:9').meta({ title: 'Aspect Ratio' } satisfies InputSchemaMetaType),
+});
+
 const generateHandler = createToolHandler({
-  inputSchema: z.object({
-    ...referenceInputs,
-    prompt: z.string().trim().min(1).max(10000).meta({ title: 'Prompt', isToolParam: true } satisfies InputSchemaMetaType),
-    model: z.string().trim().min(1).max(256).default('veo31-fast').meta({ title: 'Model', description: MODEL_HELP } satisfies InputSchemaMetaType),
-    aspect_ratio: z.string().trim().min(1).max(256).default('16:9').meta({ title: 'Aspect Ratio' } satisfies InputSchemaMetaType),
-  }),
+  inputSchema: generateInput,
   outputSchema,
   secretSchema,
-  handler: async (input, ctx) => submitGeneration(input, ctx.secrets?.apiKey ?? '')
+  // FastGPT can invoke handlers without first applying schema defaults or validation.
+  handler: async (input, ctx) => submitGeneration(generateInput.parse(input), ctx.secrets?.apiKey ?? '')
+});
+
+const retrieveInput = z.object({
+  taskId: z.string().trim().min(1).meta({
+    title: 'Task ID',
+    description: 'Bind to Generate → Task ID. Querying this ID does not generate again.',
+    isToolParam: true
+  } satisfies InputSchemaMetaType)
 });
 
 const retrieveHandler = createToolHandler({
-  inputSchema: z.object({
-    taskId: z.string().trim().min(1).meta({
-      title: 'Task ID',
-      description: 'Bind to Generate → Task ID. Querying this ID does not generate again.',
-      isToolParam: true
-    } satisfies InputSchemaMetaType)
-  }),
+  inputSchema: retrieveInput,
   outputSchema,
   secretSchema,
-  handler: async (input, ctx) => retrieveTask(input.taskId, ctx.secrets?.apiKey ?? '')
+  handler: async (input, ctx) => retrieveTask(retrieveInput.parse(input).taskId, ctx.secrets?.apiKey ?? '')
 });
 
 const batchOutputSchema = z.object({
@@ -69,28 +74,30 @@ const batchOutputSchema = z.object({
   })).meta({ title: 'Tasks' } satisfies OutputSchemaMetaType)
 });
 
+const batchInput = z.object({
+  taskIds: z.array(z.string().trim().min(1)).min(1).max(20).meta({
+    title: 'Task IDs',
+    description: 'Existing task IDs only. Batch retrieval never submits a new generation.'
+  } satisfies InputSchemaMetaType)
+});
+
 const batchHandler = createToolHandler({
-  inputSchema: z.object({
-    taskIds: z.array(z.string().trim().min(1)).min(1).max(20).meta({
-      title: 'Task IDs',
-      description: 'Existing task IDs only. Batch retrieval never submits a new generation.'
-    } satisfies InputSchemaMetaType)
-  }),
+  inputSchema: batchInput,
   outputSchema: batchOutputSchema,
   secretSchema,
-  handler: async (input, ctx) => retrieveTasks(input.taskIds, ctx.secrets?.apiKey ?? '')
+  handler: async (input, ctx) => retrieveTasks(batchInput.parse(input).taskIds, ctx.secrets?.apiKey ?? '')
 });
 
 export default defineToolSet({
   manifest: {
     pluginId: 'acedataVeo',
-    version: '0.2.4',
+    version: '0.2.5',
     name: { en: 'Ace Data Cloud Veo', 'zh-CN': 'Ace Data Cloud Veo 视频' },
     description: {
       en: 'Generate video with Veo through Ace Data Cloud and retrieve the same task.',
       'zh-CN': '通过 Ace Data Cloud Veo 视频生成并查询同一任务。'
     },
-    versionDescription: { en: 'Update bundled Zod to 4.6.6', 'zh-CN': '升级包内 Zod 至 4.6.6' },
+    versionDescription: { en: 'Honor video defaults in the FastGPT host', 'zh-CN': '兼容 FastGPT 宿主的视频默认值' },
     author: 'Ace Data Cloud',
     repoUrl: 'https://github.com/AceDataCloud/VeoFastGPT',
     tutorialUrl: 'https://github.com/AceDataCloud/VeoFastGPT#quick-start',

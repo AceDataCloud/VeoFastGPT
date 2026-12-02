@@ -11,6 +11,6 @@ export function referencePayload(input: ReferenceInput & { model: string }) {
   const refs = schema.parse(input);
   if (refs.action !== 'text2video' && !refs.imageUrls?.length) throw new Error('Image and ingredient modes require reference images.');
   if (input.model === 'veo31-fast-ingredients' && (refs.action === 'text2video' || !refs.imageUrls?.length)) throw new Error('The ingredients model requires image or ingredient mode and reference images.');
-  if (input.model !== 'veo31-fast-ingredients' && (refs.imageUrls?.length ?? 0) > 2) throw new Error('This model supports at most two frame images.');
+  if (refs.action !== 'ingredients2video' && input.model !== 'veo31-fast-ingredients' && (refs.imageUrls?.length ?? 0) > 2) throw new Error('This model supports at most two frame images.');
   return { action: refs.action, ...(refs.imageUrls ? { image_urls: refs.imageUrls } : {}) };
 }
